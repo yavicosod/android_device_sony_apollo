@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from extract_utils.fixups_blob import (
+    blob_fixup,
+    blob_fixups_user_type,
+)
 from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
@@ -11,12 +15,20 @@ from extract_utils.main import (
 
 namespace_imports = [
     'vendor/qcom/opensource/display',
+    'device/sony/tama-common',
     'vendor/sony/tama-common',
 ]
+
+blob_fixups: blob_fixups_user_type = {
+    'vendor/lib/libsomc_chokoballpal.so': blob_fixup()
+        .binary_regex_replace(b'\x00_Znwj\x00', b'\x00_Zgbj\x00')
+        .add_needed('libshim_graphicbuffer.so'),
+}  # fmt: skip
 
 module = ExtractUtilsModule(
     'apollo',
     'sony',
+    blob_fixups=blob_fixups,
     namespace_imports=namespace_imports,
     check_elf=True,
 )
