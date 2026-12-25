@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Center of the power button, from the top of the 1080x2160 display. The lock and unlock
+         reveal and the power button screen-off animations start here. -->
+    <dimen name="physical_power_button_center_screen_location_y">1090px</dimen>
+</resources>
