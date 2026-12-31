@@ -14,9 +14,13 @@
 # limitations under the License.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_apollo.mk
+    $(LOCAL_DIR)/lineage_apollo.mk \
+    $(LOCAL_DIR)/apollo_dcm/lineage_apollo_dcm.mk
 
 COMMON_LUNCH_CHOICES := \
     lineage_apollo-user \
     lineage_apollo-userdebug \
-    lineage_apollo-eng
+    lineage_apollo-eng \
+    lineage_apollo_dcm-user \
+    lineage_apollo_dcm-userdebug \
+    lineage_apollo_dcm-eng
